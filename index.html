@@ -166,7 +166,6 @@
             margin: 6px 0 0;
         }
 
-        /* ===== CONTROLES LADO A LADO ===== */
         .controles-topo {
             display: flex;
             gap: 8px;
@@ -229,7 +228,6 @@
             color: #fff !important;
         }
 
-        /* ===== BUSCA DENTRO DO PAINEL ===== */
         .busca-painel {
             display: flex;
             gap: 6px;
@@ -259,7 +257,6 @@
             display: none;
         }
 
-        /* ===== AVISO SÓ RETIRADA NO CARRINHO - PASSO 2 ===== */
         .aviso-so-retirada {
             display: none;
             background: #fff3cd;
@@ -282,10 +279,45 @@
             line-height: 1.4;
             display: block;
         }
+
+        #telaFechadoTudoNovo {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            color: #fff;
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #telaFechadoTudoNovo h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        #telaFechadoTudoNovo p {
+            opacity: .85;
+            line-height: 1.5;
+        }
     </style>
 </head>
 
 <body>
+
+    <!-- TELA BLOQUEIO TOTAL -->
+    <div id="telaFechadoTudoNovo">
+        <div style="font-size:60px;">🍰😴</div>
+        <h1>Estamos Fechados</h1>
+        <p>Atenderemos amanhã a partir das 10h às 18h!<br>Tudo Novo - Mongaguá</p>
+        <button onclick="desbloquearVendedora()"
+            style="margin-top:25px; background:#ff6b9d; color:#fff; border:none; padding:12px 22px; border-radius:20px; cursor:pointer; font-weight:bold; font-size:15px;">🔐
+            Sou a Vendedora</button>
+    </div>
+
     <header>
         <div class="logo">🍰 Tudo Novo</div>
         <div class="busca">
@@ -299,12 +331,6 @@
         </div>
     </header>
 
-    <div id="aviso-fechado"
-        style="display:none; background:#e91e63; color:#fff; text-align:center; padding:10px; font-weight:700;">
-        Estamos fechados no momento! Atenderemos amanhã a partir das 10h às 18h! 😴
-    </div>
-
-    <!-- ===== FAIXA AMARELA SÓ RETIRADA - PASSO 2 ===== -->
     <div id="aviso-sem-entrega"
         style="display:none; background:#ff9800; color:#fff; text-align:center; padding:10px; font-weight:700;">
         ⚠️ Hoje trabalharemos apenas com retirada no local. Entregas temporariamente indisponíveis.
@@ -334,7 +360,6 @@
             <div id="favoritos-vazio" class="vazio-fav" style="display:none">Você ainda não favoritou nada 😢<br>Clique
                 no 🤍 dos doces que você ama!</div>
         </div>
-
         <h2>Destaques</h2>
         <div class="carrossel-wrap" data-cat="Destaques">
             <div class="carrossel" id="carrossel-destaques"></div><button class="seta-esquerda">◀</button><button
@@ -365,7 +390,6 @@
             <div class="carrossel" id="carrossel-bebidas"></div><button class="seta-esquerda">◀</button><button
                 class="seta-direita">▶</button>
         </div>
-
         <div id="bloco-busca" style="display:none">
             <h2>Resultado da Busca</h2>
             <div id="resultado-busca" class="grade-busca"></div>
@@ -373,7 +397,6 @@
                 style="margin-top:10px;background:#fff;border:1px solid #ff6b9d;color:#ff6b9d;padding:8px 16px;border-radius:20px;cursor:pointer">✖
                 Limpar busca</button>
         </div>
-
         <section class="info-loja">
             <h2>Sobre a Tudo Novo</h2>
             <p>Doces artesanais feitos na hora em Mongaguá - SP. Copo da Felicidade, Vulcão de Nutella, Bolos de Pote e
@@ -391,7 +414,6 @@
         </div>
         <div id="itens-carrinho"></div>
         <div class="carrinho-entrega">
-            <!-- ===== AVISO SÓ RETIRADA DENTRO DO CARRINHO ===== -->
             <div id="aviso-so-retirada-carrinho" class="aviso-so-retirada">
                 <b>🏃 Hoje só retirada!</b>
                 <span>Hoje trabalharemos apenas com retirada no local.<br>Entregas temporariamente
@@ -444,14 +466,13 @@
         <div class="controles-topo">
             <div class="box-loja">
                 <h4>🏪 Loja</h4>
-                <div id="status-loja-painel">🟢 LOJA ABERTA</div>
-                <button id="btn-alternar-loja" class="btn-fechar-loja" onclick="alternarLoja()">🔴 FECHAR LOJA</button>
+                <div id="status-loja-painel">🟢 LOJA ABERTA</div><button id="btn-alternar-loja" class="btn-fechar-loja"
+                    onclick="alternarLoja()">🔴 FECHAR LOJA</button>
             </div>
             <div class="box-entrega">
                 <h4>🚚 Entrega</h4>
-                <div id="status-entrega-painel">🟢 ENTREGA LIGADA</div>
-                <button id="btn-alternar-entrega" class="btn-pausar-entrega" onclick="alternarEntrega()">🔴 PAUSAR
-                    ENTREGA</button>
+                <div id="status-entrega-painel">🟢 ENTREGA LIGADA</div><button id="btn-alternar-entrega"
+                    class="btn-pausar-entrega" onclick="alternarEntrega()">🔴 PAUSAR ENTREGA</button>
             </div>
         </div>
         <div class="busca-painel">
@@ -470,17 +491,40 @@
     <script src="script.js"></script>
     <script>
         const SENHA_VENDEDORA = "1234";
+        function isVendedora() { return sessionStorage.getItem('tudoNovo_admin') === 'sim'; }
+        function desbloquearVendedora() {
+            const senha = prompt('Senha da Vendedora:');
+            if (senha === SENHA_VENDEDORA) {
+                sessionStorage.setItem('tudoNovo_admin', 'sim');
+                alert('Bem-vinda! Você pode ver o site e abrir a loja de novo.');
+                atualizarBloqueioTotal();
+            } else if (senha !== null) { alert('Senha errada!'); }
+        }
+        function atualizarBloqueioTotal() {
+            const tela = document.getElementById('telaFechadoTudoNovo');
+            if (!tela) return;
+            const hora = new Date().getHours();
+            const abertaPorHorario = hora >= 10 && hora < 18;
+            const fechadaManual = localStorage.getItem('lojaFechadaManualTudoNovo') === 'true';
+            const lojaAberta = abertaPorHorario && !fechadaManual;
+            if (isVendedora()) { tela.style.display = 'none'; return; }
+            if (!lojaAberta) {
+                tela.style.display = 'flex';
+                try { if (typeof fecharCarrinho === 'function') fecharCarrinho(); } catch (e) { }
+                document.getElementById('painel-vendedora').style.display = 'none';
+            } else { tela.style.display = 'none'; }
+        }
         function abrirLoginVendedora() { document.getElementById("login-vendedora").style.display = "block"; document.getElementById("fundo-vendedora").style.display = "block"; }
         function fecharLoginVendedora() { document.getElementById("login-vendedora").style.display = "none"; document.getElementById("fundo-vendedora").style.display = "none"; }
         function entrarPainel() {
             const senha = document.getElementById("senha-vendedora").value;
             if (senha === SENHA_VENDEDORA) {
+                sessionStorage.setItem('tudoNovo_admin', 'sim');
                 document.getElementById("erro-senha").style.display = "none"; fecharLoginVendedora();
                 document.getElementById("painel-vendedora").style.display = "block"; document.getElementById("fundo-vendedora").style.display = "block";
                 const inp = document.getElementById("busca-painel"); if (inp) inp.value = "";
-                montarPainel(); atualizarBotaoLoja(); atualizarBotaoEntrega();
-            }
-            else { document.getElementById("erro-senha").style.display = "block"; }
+                montarPainel(); atualizarBotaoLoja(); atualizarBotaoEntrega(); atualizarBloqueioTotal();
+            } else { document.getElementById("erro-senha").style.display = "block"; }
         }
         function fecharPainelVendedora() { document.getElementById("painel-vendedora").style.display = "none"; document.getElementById("fundo-vendedora").style.display = "none"; document.getElementById("senha-vendedora").value = ""; }
         function getEstoquePainel(id) { let estoques = {}; try { estoques = JSON.parse(localStorage.getItem('estoquesTudoNovo') || '{}'); } catch (e) { } if (estoques[id] === undefined) estoques[id] = 10; return estoques[id]; }
@@ -492,16 +536,9 @@
             try { if (typeof PRODUTOS !== 'undefined' && PRODUTOS) { const prod = PRODUTOS.find(p => p.id === id); if (prod) { prod.estoque = novo; prod.disponivel = novo > 0; prod.esgotado = novo === 0; } } } catch (e) { }
             if (typeof PRODUTOS !== 'undefined') { const esgotados = PRODUTOS.filter(p => { const q = p.id === id ? novo : getEstoquePainel(p.id); return q === 0; }).map(p => p.id); localStorage.setItem('esgotadosTudoNovo', JSON.stringify(esgotados)); }
         }
-        function normalizarTextoPainel(t) {
-            return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        }
+        function normalizarTextoPainel(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
         function filtrarPainel() { montarPainel(); }
-        function limparBuscaPainel() {
-            const inp = document.getElementById("busca-painel");
-            if (inp) inp.value = "";
-            montarPainel();
-            if (inp) inp.focus();
-        }
+        function limparBuscaPainel() { const inp = document.getElementById("busca-painel"); if (inp) inp.value = ""; montarPainel(); if (inp) inp.focus(); }
         function montarPainel() {
             const lista = document.getElementById("lista-painel"); if (!lista) return;
             const produtosBase = (typeof PRODUTOS !== "undefined" && PRODUTOS.length) ? PRODUTOS : [];
@@ -543,8 +580,8 @@
         function alternarLoja() {
             const fechadaAgora = !lojaFechadaManual();
             localStorage.setItem('lojaFechadaManualTudoNovo', fechadaAgora ? 'true' : 'false');
-            atualizarBotaoLoja(); verificarHorario(); atualizarEntregaCarrinho();
-            alert(fechadaAgora ? "Loja FECHADA! 🔴\nA faixa vermelha já apareceu para o cliente." : "Loja ABERTA! 🟢\nA faixa vermelha sumiu.");
+            atualizarBotaoLoja(); verificarHorario(); atualizarEntregaCarrinho(); atualizarBloqueioTotal();
+            alert(fechadaAgora ? "Loja FECHADA! 🔴\nSite todo bloqueado para o cliente." : "Loja ABERTA! 🟢\nCliente já pode ver e pedir de novo.");
         }
         function entregaPausada() { return localStorage.getItem('entregaPausadaTudoNovo') === 'true'; }
         function atualizarBotaoEntrega() {
@@ -557,78 +594,53 @@
         function alternarEntrega() {
             const pausadaAgora = !entregaPausada();
             localStorage.setItem('entregaPausadaTudoNovo', pausadaAgora ? 'true' : 'false');
-            atualizarBotaoEntrega();
-            verificarHorario();
-            atualizarEntregaCarrinho();
-            alert(pausadaAgora ? "Entrega PAUSADA! 🔴\nLoja continua ABERTA, só sem entrega.\nCliente agora só consegue pedir para RETIRADA." : "Entrega LIGADA! 🟢\nCliente já pode pedir entrega de novo.");
+            atualizarBotaoEntrega(); verificarHorario(); atualizarEntregaCarrinho();
+            alert(pausadaAgora ? "Entrega PAUSADA! 🔴\nLoja continua ABERTA, só sem entrega." : "Entrega LIGADA! 🟢\nCliente já pode pedir entrega de novo.");
         }
-
-        // ===== PASSO 2: BARRAR ENTREGA NO PAGAMENTO / CARRINHO =====
         function atualizarEntregaCarrinho() {
             const pausada = entregaPausada();
             const hora = new Date().getHours();
             const abertaPorHorario = hora >= 10 && hora < 18;
             const lojaAberta = abertaPorHorario && !lojaFechadaManual();
-            // Só mostra aviso de sem entrega se a loja estiver ABERTA. Se fechada, a faixa vermelha já manda.
             const mostrarSemEntrega = pausada && lojaAberta;
-
             const faixaTopo = document.getElementById("aviso-sem-entrega");
             if (faixaTopo) faixaTopo.style.display = mostrarSemEntrega ? "block" : "none";
-
             const avisoCarrinho = document.getElementById("aviso-so-retirada-carrinho");
             if (avisoCarrinho) avisoCarrinho.style.display = mostrarSemEntrega ? "block" : "none";
-
             const selectEntrega = document.getElementById("tipo-entrega");
             const campoEndereco = document.getElementById("endereco");
             if (selectEntrega) {
                 const optEntrega = selectEntrega.querySelector('option[value="entrega"]');
                 if (mostrarSemEntrega) {
-                    // Trava em retirada e esconde a opção entrega
                     if (optEntrega) optEntrega.style.display = "none";
-                    selectEntrega.value = "retirada";
-                    selectEntrega.disabled = true;
-                    selectEntrega.style.opacity = "0.6";
+                    selectEntrega.value = "retirada"; selectEntrega.disabled = true; selectEntrega.style.opacity = "0.6";
                     if (campoEndereco) { campoEndereco.style.display = "none"; campoEndereco.value = ""; }
-                    // Muda o texto do pagamento Cartão para não falar "na entrega"
                     const selPag = document.getElementById("pagamento");
-                    if (selPag) {
-                        const optCartao = selPag.querySelector('option[value="Cartao"]');
-                        if (optCartao) optCartao.textContent = "Cartão na retirada";
-                    }
+                    if (selPag) { const optCartao = selPag.querySelector('option[value="Cartao"]'); if (optCartao) optCartao.textContent = "Cartão na retirada"; }
                 } else {
-                    // Volta ao normal
                     if (optEntrega) optEntrega.style.display = "";
-                    selectEntrega.disabled = false;
-                    selectEntrega.style.opacity = "1";
+                    selectEntrega.disabled = false; selectEntrega.style.opacity = "1";
                     if (campoEndereco) campoEndereco.style.display = "";
                     const selPag = document.getElementById("pagamento");
-                    if (selPag) {
-                        const optCartao = selPag.querySelector('option[value="Cartao"]');
-                        if (optCartao) optCartao.textContent = "Cartão na entrega";
-                    }
+                    if (selPag) { const optCartao = selPag.querySelector('option[value="Cartao"]'); if (optCartao) optCartao.textContent = "Cartão na entrega"; }
                 }
                 if (typeof atualizarTotal === 'function') { try { atualizarTotal(); } catch (e) { } }
             }
         }
-
         function verificarHorario() {
             const hora = new Date().getHours();
             const abertaPorHorario = hora >= 10 && hora < 18;
             const fechadaManual = lojaFechadaManual();
             const lojaAberta = abertaPorHorario && !fechadaManual;
-            const aviso = document.getElementById("aviso-fechado");
-            if (aviso) aviso.style.display = lojaAberta ? "none" : "block";
             const btnFinalizar = document.querySelector(".btn-finalizar");
             if (btnFinalizar) {
                 if (!lojaAberta) { btnFinalizar.disabled = true; btnFinalizar.style.opacity = "0.5"; btnFinalizar.textContent = "Loja Fechada - Volta amanhã às 10h 😴"; }
                 else { btnFinalizar.disabled = false; btnFinalizar.style.opacity = "1"; btnFinalizar.textContent = "Finalizar no WhatsApp ✅"; }
             }
-            atualizarEntregaCarrinho();
+            atualizarEntregaCarrinho(); atualizarBloqueioTotal();
         }
-        verificarHorario();
-        atualizarBotaoLoja();
-        atualizarBotaoEntrega();
-        atualizarEntregaCarrinho();
+        verificarHorario(); atualizarBotaoLoja(); atualizarBotaoEntrega(); atualizarEntregaCarrinho(); atualizarBloqueioTotal();
+        setInterval(atualizarBloqueioTotal, 3000);
     </script>
 </body>
 

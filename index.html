@@ -7,6 +7,25 @@
     <title>Tudo Novo - Sobremesas e Doces</title>
     <link rel="stylesheet" href="style.css">
     <style>
+        .btn-voltar-portfolio {
+            position: fixed !important;
+            top: 12px !important;
+            left: 12px !important;
+            z-index: 2147483647 !important;
+            background: #6b7280 !important;
+            color: #fff !important;
+            text-decoration: none !important;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            padding: 9px 14px !important;
+            border-radius: 10px !important;
+            white-space: nowrap !important;
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            flex: none !important;
+        }
+
         .fundo-vendedora {
             display: none;
             position: fixed;
@@ -286,7 +305,7 @@
             inset: 0;
             background: rgba(0, 0, 0, 0.96);
             color: #fff;
-            z-index: 9999;
+            z-index: 9998;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -307,6 +326,8 @@
 </head>
 
 <body>
+    <a href="https://natancardosotech.github.io/natancardosotech/" class="btn-voltar-portfolio" id="btnVoltarPortfolio"
+        title="Voltar para o portfólio">← Voltar</a>
 
     <!-- TELA BLOQUEIO TOTAL -->
     <div id="telaFechadoTudoNovo">
@@ -456,6 +477,10 @@
     <div id="login-vendedora" class="modal-vendedora">
         <h3>🔒 Login da Vendedora</h3>
         <p style="font-size:14px;color:#666;margin:0;">Só você tem acesso. Coloque sua senha:</p>
+        <p
+            style="font-size:13px;color:#555;background:#fff7f0;border:1px solid #ffd6e0;border-radius:10px;padding:10px;margin:10px 0 0;line-height:1.4;">
+            Este é um modelo de demonstração. Você pode navegar e testar tudo à vontade com a senha 1234. Nenhum pedido
+            ou dado é real.</p>
         <input type="password" id="senha-vendedora" placeholder="Digite sua senha">
         <p id="erro-senha" style="color:red;font-size:13px;display:none;">Senha errada, tenta de novo!</p>
         <button class="btn-entrar" onclick="entrarPainel()">Entrar</button>
@@ -490,6 +515,33 @@
 
     <script src="script.js"></script>
     <script>
+        // ===== BOTÃO VOLTAR NUNCA SOME =====
+        function garantirBotaoVoltar() {
+            let btn = document.getElementById('btnVoltarPortfolio');
+            if (!btn) {
+                btn = document.createElement('a');
+                btn.id = 'btnVoltarPortfolio';
+                btn.className = 'btn-voltar-portfolio';
+                btn.href = 'https://natancardosotech.github.io/natancardosotech/';
+                btn.title = 'Voltar para o portfólio';
+                btn.textContent = '← Voltar';
+                document.body.prepend(btn);
+            }
+            btn.style.display = 'inline-block';
+            btn.style.visibility = 'visible';
+            btn.style.opacity = '1';
+            btn.style.zIndex = '2147483647';
+            if (document.body.firstChild !== btn) {
+                document.body.prepend(btn);
+            }
+        }
+        garantirBotaoVoltar();
+        window.addEventListener('pageshow', garantirBotaoVoltar);
+        window.addEventListener('focus', garantirBotaoVoltar);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) garantirBotaoVoltar(); });
+        setInterval(garantirBotaoVoltar, 1000);
+        new MutationObserver(garantirBotaoVoltar).observe(document.body, { childList: true, subtree: true });
+
         const SENHA_VENDEDORA = "1234";
         function isVendedora() { return sessionStorage.getItem('tudoNovo_admin') === 'sim'; }
         function desbloquearVendedora() {
@@ -513,6 +565,7 @@
                 try { if (typeof fecharCarrinho === 'function') fecharCarrinho(); } catch (e) { }
                 document.getElementById('painel-vendedora').style.display = 'none';
             } else { tela.style.display = 'none'; }
+            garantirBotaoVoltar();
         }
         function abrirLoginVendedora() { document.getElementById("login-vendedora").style.display = "block"; document.getElementById("fundo-vendedora").style.display = "block"; }
         function fecharLoginVendedora() { document.getElementById("login-vendedora").style.display = "none"; document.getElementById("fundo-vendedora").style.display = "none"; }
